@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBolt - Lesson Player</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">StudyBolt</div>
+            <nav>
+                <button class="tab active" data-mode="video">Video</button>
+                <button class="tab" data-mode="text">Text</button>
+                <button class="tab" data-mode="3d">3D</button>
+                <button class="tab" data-mode="audio">Audio</button>
+                <button class="tab" data-mode="practice">Practice</button>
+                <button class="tab" data-mode="quiz">Quiz</button>
+                <button class="tab" data-mode="ar">AR</button>
+            </nav>
+            <div class="actions">
+                <button id="ask-ai">Ask AI</button>
+                <button id="bookmark">Bookmark</button>
+                <button id="notes">Notes</button>
+                <button id="download">Download</button>
+                <button id="revision">Revision Zone</button>
+                <button id="theme-toggle">Toggle Theme</button>
+            </div>
+        </header>
+        <main>
+            <div id="content">
+                <!-- Video Mode -->
+                <div class="mode video-mode active">
+                    <video id="video-player" controls>
+                        <source src="sample-video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div class="controls">
+                        <button id="ai-explain">AI Explain</button>
+                        <button id="subtitles">Subtitles</button>
+                        <button id="fullscreen">Fullscreen</button>
+                        <input type="range" id="speed-control" min="0.5" max="2" step="0.1" value="1">
+                        <label for="speed-control">Speed</label>
+                        <div id="progress-bar">
+                            <div id="progress"></div>
+                        </div>
+                        <button id="rewind">Rewind 10s</button>
+                        <button id="forward">Forward 10s</button>
+                    </div>
+                    <div id="ai-overlay" class="ai-overlay"></div>
+                </div>
+                <!-- Text Mode -->
+                <div class="mode text-mode">
+                    <div class="text-content">
+                        <p>This is sample text content for the lesson. You can highlight sentences and bookmark paragraphs.</p>
+                        <p>Another paragraph with more information.</p>
+                        <button id="highlight-toggle">Toggle Highlight Mode</button>
+                        <button id="bookmark-para">Bookmark This Para</button>
+                        <button id="search-text">Search in Text</button>
+                        <input type="text" id="search-input" placeholder="Search...">
+                        <div id="search-results"></div>
+                        <button id="export-text">Export as PDF</button>
+                    </div>
+                </div>
+                <!-- 3D Mode -->
+                <div class="mode 3d-mode">
+                    <div id="3d-viewer">3D Viewer Placeholder</div>
+                    <div class="3d-controls">
+                        <button id="rotate-x">Rotate X</button>
+                        <button id="rotate-y">Rotate Y</button>
+                        <button id="zoom-in">Zoom In</button>
+                        <button id="zoom-out">Zoom Out</button>
+                        <button id="reset-3d">Reset</button>
+                        <button id="toggle-labels">Toggle Labels</button>
+                        <div id="labels"></div>
+                    </div>
+                </div>
+                <!-- Audio Mode -->
+                <div class="mode audio-mode">
+                    <audio id="audio-player" controls>
+                        <source src="sample-audio.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <button id="download-audio">Download Audio</button>
+                    <button id="transcript-toggle">Show Transcript</button>
+                    <div id="transcript" style="display:none;">Audio transcript here...</div>
+                    <button id="speed-audio">Speed 1.5x</button>
+                    <button id="loop-audio">Loop</button>
+                </div>
+                <!-- Practice Mode -->
+                <div class="mode practice-mode">
+                    <div class="practice-content">
+                        <h3>Step-by-Step Problem</h3>
+                        <p>Solve: 2x + 3 = 7</p>
+                        <button id="show-hint">Show Hint</button>
+                        <button id="show-solution">Show Solution</button>
+                        <button id="step-by-step">AI Step-by-Step</button>
+                        <div id="steps" style="display:none;"></div>
+                        <input type="text" id="user-answer" placeholder="Your answer...">
+                        <button id="check-answer">Check Answer</button>
+                        <div id="feedback"></div>
+                    </div>
+                </div>
+                <!-- Quiz Mode -->
+                <div class="mode quiz-mode">
+                    <div class="quiz-content">
+                        <h3>Quiz Question</h3>
+                        <p>What is 2 + 2?</p>
+                        <button class="answer" data-correct="false">3</button>
+                        <button class="answer" data-correct="true">4</button>
+                        <button class="answer" data-correct="false">5</button>
+                        <button id="next-quiz">Next Question</button>
+                        <div id="quiz-score">Score: 0/0</div>
+                        <button id="reset-quiz">Reset Quiz</button>
+                    </div>
+                </div>
+                <!-- AR Mode -->
+                <div class="mode ar-mode">
+                    <p>Scan with your phone to open AR model.</p>
+                    <button id="start-ar">Start AR</button>
+                    <div id="ar-canvas"></div>
+                    <button id="ar-overlay-toggle">Toggle AR Overlay</button>
+                    <div id="ar-info">AR Info: Point your camera at a flat surface.</div>
+                </div>
+            </div>
+            <aside id="side-panel">
+                <div class="panel notes-panel">
+                    <h3>Notes</h3>
+                    <textarea id="notes-editor" placeholder="Take notes here..."></textarea>
+                </div>
+                <div class="panel revision-panel">
+                    <h3>Revision Zone</h3>
+                    <p>Summary: Key points here.</p>
+                    <p>Flashcards: Coming soon.</p>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
